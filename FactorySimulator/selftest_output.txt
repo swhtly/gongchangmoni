@@ -1,0 +1,87 @@
+== Parcel ==
+[PASS] compareTo: smaller priority comes first
+[PASS] compareTo: larger priority comes later
+[PASS] compareTo: equal priority -> earlier timestamp first
+[PASS] compareTo: equal priority -> later timestamp later
+[PASS] toString formats as element(priority)
+[PASS] consume sleeps for about consumeTime ms
+[PASS] consume() respects pause and wakes on interrupt
+== ConveyorBelt ==
+[PASS] default capacity is 10
+[PASS] new belt is empty and not full
+[PASS] connectMachine(null) rejected
+[PASS] dispatcher cannot connect to empty belt
+[PASS] machine connects to non-full free belt
+[PASS] second machine rejected while belt is occupied
+[PASS] unconnected machine cannot post parcel
+[PASS] connected machine posts parcel
+[PASS] connected machine posts second parcel
+[PASS] belt is full at capacity 2
+[PASS] post rejected when belt is full
+[PASS] disconnectMachine returns true for connected machine
+[PASS] disconnectMachine twice returns false
+[PASS] machine rejected when belt is full
+[PASS] connectDispatcher(null) rejected
+[PASS] dispatcher connects to non-empty free belt
+[PASS] second dispatcher rejected while belt is occupied
+[PASS] getFirstParcel returns head without removing
+[PASS] unconnected dispatcher cannot peek parcel
+[PASS] unconnected dispatcher cannot retrieve parcel
+[PASS] retrieveParcel removes head and keeps the rest
+[PASS] after retrieve, next head is exposed
+[PASS] disconnectDispatcher returns true
+[PASS] disconnectDispatcher twice returns false
+[PASS] machine connects after space and lock are freed
+[PASS] another machine still rejected while occupied
+[PASS] another dispatcher connects after previous disconnected
+[PASS] retrieve last parcel
+[PASS] empty belt rejects dispatcher again
+== PriorityQueue ordering ==
+[PASS] snapshot order: priority asc, then timestamp asc
+[PASS] queue head is the smallest priority / earliest parcel
+== Threads (Machine / Dispatcher) ==
+[PASS] machine thread produces parcels until belt is full
+[PASS] belt holds exactly 5 parcels
+[PASS] machine disconnects once belt is full
+[PASS] machine produces nothing while all belts are full
+[PASS] dispatcher thread consumes parcels
+[PASS] machine resumes production after belt has space
+[PASS] machine thread stops promptly after stopRunning()
+[PASS] dispatcher thread stops promptly after stopRunning()
+[PASS] belt connections are cleaned up after stop
+[PASS] monitor recorded event logs
+== AI advisor & client ==
+[PASS] AI forecast: high full ratio attributes consumption bottleneck
+[PASS] AI forecast: net rate and 5s backlog extrapolated from samples
+[PASS] AI diagnose mentions consumption bottleneck
+[PASS] AI forecast: mid utilization with low full ratio is balanced
+[PASS] AI diagnose mentions balanced
+[PASS] AI forecast: no units reports not running
+[PASS] AI diagnose: empty guidance
+[PASS] AI forecast: low utilization with steady rates reports idle line
+[PASS] AI forecast: low utilization but production > consumption reports strained consumption
+[PASS] AI diagnose: strained line advises dispatchers, not machines
+[PASS] AI forecast: live full belts override lagging cumulative full ratio
+[PASS] AI diagnose reports live full belt count
+[PASS] AI forecast: positive net rate with mid utilization reports strained consumption
+[PASS] AI forecast: negative net rate reports idle production line
+[PASS] AI offline answer carries diagnosis, advice and the user question
+[PASS] AI advice: consumption time at lower bound suggests more dispatchers instead of lowering again
+[PASS] AI advice: production time at lower bound suggests more machines instead of lowering again
+[PASS] AI short forecast has prediction line
+[PASS] AI prompt includes snapshot, recent events and the question
+[PASS] AI system prompt limits length and forbids state edits
+[PASS] AI client: blank config reports not configured
+[PASS] AI client: unconfigured ask fails safely without network
+[PASS] AI client: normalizes /v1 base URL to /v1/chat/completions
+[PASS] AI client: keeps full endpoint unchanged
+[PASS] AI config: UI key alone enables online AI
+[PASS] AI config: UI key trimmed, endpoint normalized and model filled
+[PASS] AI config: blank UI key means offline only
+[PASS] AI client: JSON escaping handles quotes, backslash and newline
+[PASS] AI client: parses OpenAI-compatible content with escaped chars
+[PASS] AI client: null content yields null (game falls back to offline)
+[PASS] AI client: error payload yields null
+[PASS] AI client: decodes \uXXXX escapes
+
+ALL 80 CHECKS PASSED
